@@ -1,0 +1,22 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install both ADK versions
+        run: |
+          python -m venv v1 && v1/bin/pip install -q google-adk==1.40.0 "sqlalchemy[asyncio]" aiosqlite
+          python -m venv v2 && v2/bin/pip install -q google-adk==2.17.1 "sqlalchemy[asyncio]" aiosqlite
+      - run: ./run_all.sh
